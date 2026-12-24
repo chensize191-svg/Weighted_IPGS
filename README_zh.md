@@ -62,7 +62,7 @@ ipgs_map(r,[0.0001 0.0001]);  % 可选，经度和纬度采样间距，单位为
 
 ## 贡献者
 
-**Bin Feng** 与 **Menghua Li** 共同提出并设计了加权 IPGS 方法。**Size Chen** 负责该方法的 MATLAB 应用程序开发与完善。
+**Bin Feng**、**Menghua Li** 和 **Size Chen** 共同构思并设计了加权 IPGS 方法。**Bin Feng** 与 **Size Chen** 共同负责 MATLAB 应用程序的开发与完善。
 
 ## 致谢与引用
 

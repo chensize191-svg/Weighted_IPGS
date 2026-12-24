@@ -92,7 +92,7 @@ Results are written under Results/METHOD_stepN. Repeating the same method and st
 
 ## Contributors
 
-**Bin Feng** and **Menghua Li** jointly conceived and designed the weighted IPGS method. **Size Chen** developed and refined the MATLAB application that implements the method.
+**Bin Feng**, **Menghua Li**, and **Size Chen** jointly conceived and designed the weighted IPGS method. **Bin Feng** and **Size Chen** developed and refined the MATLAB application.
 
 See [CITATION.cff](CITATION.cff) for the software citation.
 
