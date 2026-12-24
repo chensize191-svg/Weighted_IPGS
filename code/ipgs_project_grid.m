@@ -1,5 +1,5 @@
-function [x,y] = ipgs_project_grid(lon,lat,mode)
-% Polyconic coordinates in metres. Preserve the archive's eccentricity.
+function [x,y] = ipgs_project_grid(lon,lat)
+% Polyconic coordinates in metres, preserving radar pixel positions.
 assert(all(isfinite(lon(:))) && all(abs(lat(:))<=90),'Invalid coordinates');
 phi = lat*pi/180;
 lambda = lon*pi/180;
@@ -15,9 +15,4 @@ x = rho.*sin(theta);
 y = arc-arc(1)+rho.*(1-cos(theta));
 x(phi==0) = r*dl(phi==0);
 y(phi==0) = -arc(1);
-if strcmp(mode,'legacy')
-    % The original flattened transposed coordinates before reshaping.
-    x = reshape(x.',size(lat));
-    y = reshape(y.',size(lat));
-end
 end

@@ -1,6 +1,6 @@
-function weights = ipgs_distance(g,offset,mode)
+function weights = ipgs_distance(g,offset)
 % Inverse horizontal endpoint distance in km, constant across acquisitions.
-[x,y] = ipgs_project_grid(double(g.lon),double(g.lat),mode);
+[x,y] = ipgs_project_grid(double(g.lon),double(g.lat));
 weights = cell(1,4);
 for k = 1:4
     d = offset(k,:);

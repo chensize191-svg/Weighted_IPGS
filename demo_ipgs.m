@@ -24,7 +24,6 @@ p.output = fullfile(folder,'Results');
 p.interferogram = '.diff.sm';
 p.coherence = '.smcc';
 p.method = 'joint';
-p.grid = 'aligned';
 out = ipgs_processing_main(p);
 end
 

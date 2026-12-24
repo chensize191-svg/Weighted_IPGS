@@ -12,8 +12,7 @@ p.clip = 5;
 p.limits = [0.14 0.8];
 p.range = [0.001 1];
 p.gamma = 0.8;
-p.grid = 'aligned'; % legacy only for historical reproduction
 p.interferogram = '.diff.ml.sm';
 p.coherence = '.ml.smcc';
-p.manifest = ''; % optional two-column filename list (see pairs.txt)
+p.manifest = ''; % optional two-column filename list
 end

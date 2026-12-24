@@ -2,7 +2,7 @@ function test_ipgs()
 % Regression checks on non-square synthetic grids. No study data needed.
 [joint,folder] = demo_ipgs();
 p = joint.options;
-name = fullfile(p.output,'joint_aligned_step3');
+name = fullfile(p.output,'joint_step3');
 a = load(fullfile(name,'ph_grad_results.mat'));
 assert(isequal(a.ph_grad_results,joint.ph_grad_results));
 assert(isfile(fullfile(name,'ph_grad_step_3.mat')));
@@ -15,10 +15,12 @@ assert(m.lat(1)>m.lat(end) && m.lon(1)<m.lon(end));
 assert(abs(m.index(32,48)-joint.ph_grad_results(32,48))<1e-8);
 assert(isfile(fullfile(name,'ph_grad_map.kml')));
 p.output = '';
-p.grid = 'legacy';
-legacy = ipgs_processing_main(p);
-assert(~isequal(legacy.stack,joint.stack));
-p.grid = 'aligned';
+% Each equatorial point should retain its original row and column.
+lon = reshape(1:35,5,7)*0.001;
+[x,y] = ipgs_project_grid(lon,zeros(size(lon)));
+expected = 6378137*(lon-lon(1))*pi/180;
+assert(max(abs(x-expected),[],'all')<1e-8 && all(y(:)==0));
+assert(isequal(joint.pairs,{'20200101_20200113','20200113_20200125'}));
 p.method = 'coherence';
 cc = ipgs_processing_main(p);
 movefile(fullfile(folder,'cc'),fullfile(folder,'hidden'));

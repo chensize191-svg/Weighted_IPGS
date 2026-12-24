@@ -28,7 +28,6 @@ The demo creates two synthetic 64 × 96 pairs and a coordinate grid in a tempora
 | code/ipgs_ph_grad_calculating.m | Signed phase differences and weighted accumulation |
 | code/ipgs_filter.m, ipgs_save.m, ipgs_output_folder.m | Spatial filtering, RMS and output |
 | code/ipgs_map.m | Optional geographic PNG and KML overlay |
-| reproduce.m, pairs.txt | Historical 83-pair configuration |
 
 ## Input data
 
@@ -43,7 +42,7 @@ Input_data/data/
 
 - Supply numeric longitude and latitude matrices named `lon` and `lat` in degrees. The software infers raster dimensions from their common size. Distance modes require finite coordinates with positive endpoint separations for accepted samples.
 - Interferograms use headerless big-endian float32, row-major, with alternating real and imaginary components. Coherence files use one big-endian float32 value in [0,1] per pixel. All samples must be finite. A complex zero is not automatically masked.
-- Set file suffixes in the parameters. The part before the suffix must be YYYYMMDD_YYYYMMDD. Modes using coherence require matching pairs. By default all matching dates are summed. To select pairs in a given order, set p.manifest to a two-column filename list like pairs.txt.
+- Set file suffixes in the parameters. The part before the suffix must be YYYYMMDD_YYYYMMDD. Modes using coherence require matching pairs. By default all matching dates are summed. To select pairs in a given order, set p.manifest to a two-column filename list with one interferogram filename and its coherence filename separated by a space on each line.
 - If lonlat.mat is unavailable, the optional example below assumes a geographic DEM parameter file (*.dem_par), rmli.par (or a single *rmli*.par), and one big-endian complex *lt_fine lookup with zero-based range and azimuth indices. A (0,0) lookup is treated as nodata. Inspect coverage before saving. Crop all rasters consistently if coverage is incomplete.
 
 ```matlab
@@ -80,26 +79,16 @@ For each direction the first endpoint uses MATLAB circshift offsets [0,−s], [�
 
 Both coherence modes require the center and both endpoints to exceed the threshold. Rejected samples contribute zero. The algorithm sums contributions without dividing by pair count or weight sum. It applies a zero-padded median filter to each directional sum and computes the RMS of the four filtered grids.
 
-The default aligned grid keeps each horizontal coordinate at its radar pixel. The legacy setting preserves the archive's transpose and reshape, which can change the distance assigned to a pixel. Use legacy only to reproduce historical results. Both use the archived polyconic projection constants and first-pixel origin.
+Projected coordinates retain their original radar pixel positions. The polyconic projection uses the first pixel as its origin.
 
 ## Outputs
 
-Results are written under Results/METHOD_GRID_stepN. Repeating the same method, grid and step replaces those files. Change p.output to keep separate runs, or set it to '' to skip disk output.
+Results are written under Results/METHOD_stepN. Repeating the same method and step replaces those files. Change p.output to keep separate runs, or set it to '' to skip disk output.
 
 - ph_grad_step_N.mat contains the four unfiltered sums, also available in r.stack as four cells.
 - ph_grad_results.mat contains the unclipped rmsGrid (r.rms), mapped ph_grad_results, pair IDs and configuration. RMS units are rad for plain/coherence and rad/km for distance/joint.
 - ph_grad_results.png is a radar-grid preview. The mapping clips RMS at p.clip × (mean + 3 × sample standard deviation), with p.clip = 5, then applies mat2gray and imadjust with input [0.14, 0.8], output [0.001, 1] and gamma 0.8. The result is a scene-relative index.
 - ipgs_map creates ph_grad_map.mat, a north-up PNG and a KML GroundOverlay. Keep the PNG beside the KML. Linear interpolation can fill internal gaps. Use this overlay for visualization only. No GMT installation is required.
-
-## Historical reproduction
-
-The two-argument interface uses the 83 pairs in pairs.txt (2024), step 1, legacy coordinate ordering, joint weighting and a 7 × 7 median filter. Original 3279 × 3406 rasters, coordinates and reference results are external to this repository.
-
-```matlab
-ph_grad_results = reproduce('../Input_data/data','../lonlat.mat');
-ref = load('../ph_grad_results.mat','ph_grad_results');
-assert(max(abs(ph_grad_results(:)-ref.ph_grad_results(:))) < 1e-12)
-```
 
 ## Acknowledgments and citation
 
