@@ -60,4 +60,12 @@ ipgs_map(r,[0.0001 0.0001]);  % 可选，经度和纬度采样间距，单位为
 - ph_grad_results.png 为雷达坐标预览。默认截断上限为 5 ×（均值 + 3 × 样本标准差），随后进行场景内归一化和伽马增强。
 - ipgs_map 另生成地理网格 MAT、PNG 和 KML。打开 KML 时保持对应 PNG 在同一目录。线性插值可能跨越内部空洞，地理预览仅用于展示。
 
+## 贡献者
+
+**Bin Feng** 与 **Menghua Li** 共同提出并设计了加权 IPGS 方法。**Size Chen** 负责该方法的 MATLAB 应用程序开发与完善。
+
+## 致谢与引用
+
+感谢[武汉大学 InSAR 团队](https://github.com/whuinsar/IPGS)公开原始 IPGS 实现。引用本软件时请参阅 [CITATION.cff](CITATION.cff)，基础方法请引用 Zhang 等（2024）的原始论文。
+
 [测试说明](VALIDATION.md) · [原始 IPGS 论文](https://doi.org/10.1007/s10346-024-02263-3)

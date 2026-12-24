@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use Weighted_IPGS in your research, please cite this software."
+title: "Weighted_IPGS"
+type: software
+authors:
+  - given-names: Bin
+    family-names: Feng
+  - given-names: Menghua
+    family-names: Li
+  - given-names: Size
+    family-names: Chen
+repository-code: "https://github.com/chensize191-svg/Weighted_IPGS"

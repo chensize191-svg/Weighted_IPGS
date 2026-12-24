@@ -90,6 +90,12 @@ Results are written under Results/METHOD_stepN. Repeating the same method and st
 - ph_grad_results.png is a radar-grid preview. The mapping clips RMS at p.clip × (mean + 3 × sample standard deviation), with p.clip = 5, then applies mat2gray and imadjust with input [0.14, 0.8], output [0.001, 1] and gamma 0.8. The result is a scene-relative index.
 - ipgs_map creates ph_grad_map.mat, a north-up PNG and a KML GroundOverlay. Keep the PNG beside the KML. Linear interpolation can fill internal gaps. Use this overlay for visualization only. No GMT installation is required.
 
+## Contributors
+
+**Bin Feng** and **Menghua Li** jointly conceived and designed the weighted IPGS method. **Size Chen** developed and refined the MATLAB application that implements the method.
+
+See [CITATION.cff](CITATION.cff) for the software citation.
+
 ## Acknowledgments and citation
 
 The baseline method and workflow follow [WHU InSAR IPGS](https://github.com/whuinsar/IPGS), developed by Dongxiao Zhang with guidance and modifications by Jie Dong and Lu Zhang. Please cite Dongxiao Zhang, Lu Zhang, Jie Dong, Yian Wang, Chengsheng Yang and Mingsheng Liao (2024), [Improved phase gradient stacking for landslide detection](https://doi.org/10.1007/s10346-024-02263-3), *Landslides*. The projection follows the llh2local convention credited to Peter Cervelli, Jessica Murray and Andy Hooper.
