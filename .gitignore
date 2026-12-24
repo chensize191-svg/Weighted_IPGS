@@ -1,0 +1,6 @@
+/Input_data/
+/Results/
+*.mat
+*.asv
+*.m~
+.DS_Store
